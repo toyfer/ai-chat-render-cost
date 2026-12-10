@@ -5,7 +5,7 @@ Headless Chromium (mobile viewport `390x844`, software rendering) 上で、同�
 ## Environment & Versions
 
 - Node.js: `v22.23.5`
-- OS / CPU: `linux 7.0.0-1018-aws (x64)` (4 vCPU, Intel(R) Xeon(R) 6975P-C)
+- OS / CPU: `linux 7.0.0-1020-azure (x64)` (4 vCPU, AMD EPYC 7763 64-Core Processor)
 - Chromium: `159.0.8154.6`
 - Conversation History: 40 turns (80 messages)
 - Streaming Payload: 2000 chars (134 chunks, 20ms interval)
@@ -15,7 +15,7 @@ Headless Chromium (mobile viewport `390x844`, software rendering) 上で、同�
 - `@ai-markdown/react`: `3.8.1`
 - `@incremark/react`: `1.0.2`
 - `@streamdown/code`: `2.0.1`
-- `@streamdown/math`: `1.0.4`
+- `@streamdown/math`: `1.1.0`
 - `esbuild`: `0.25.12`
 - `katex`: `0.16.47`
 - `playwright`: `1.65.2`
@@ -24,33 +24,33 @@ Headless Chromium (mobile viewport `390x844`, software rendering) 上で、同�
 - `react-markdown`: `10.1.0`
 - `remark-gfm`: `4.0.1`
 - `stream-md`: `0.2.0`
-- `streamdown`: `2.8.1`
+- `streamdown`: `2.8.2`
 
 ## CPU 4x Slowdown (Mobile-class Throttling)
 
 | Mode | Bundle (gzip) | Live DOM Elements | Heap (MB) | DOM Commits | Stream Task (ms) | Layout+Style (ms) | Dropped Frames (>25ms) | LoAF Count | Scroll Task (ms) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| react-markdown | 120.6 KB | 937 | 12.32 | 135 | 1314.3 | 217.2 | 0 | 1 | 188.9 |
-| streamdown | 1959.9 KB | 5,742 | 32.36 | 135 | 2607.3 | 255.3 | 3 | 4 | 477.1 |
-| ai-markdown | 384.9 KB | 3,880 | 18.88 | 135 | 1852.5 | 212.9 | 1 | 1 | 393.6 |
-| stream-md | 81.4 KB | 3,069 | 8.40 | 135 | 953.8 | 170.4 | 0 | 1 | 276.2 |
-| incremark | 2710.1 KB | 8,276 | 32.15 | 135 | 14577.2 | 271.4 | 4 | 7 | 468.1 |
-| react-plain | 71.3 KB | 134 | 2.87 | 135 | 745.3 | 401.8 | 0 | 0 | 97.6 |
-| react-eco | 71.3 KB | 134 | 2.93 | 9 | 154.4 | 80.0 | 0 | 0 | 97.3 |
-| vanilla-eco | 3.5 KB | 134 | 1.83 | 9 | 138.2 | 27.5 | 0 | 1 | 86.2 |
+| react-markdown | 120.6 KB | 937 | 12.34 | 135 | 1522.9 | 224.9 | 0 | 1 | 227.8 |
+| streamdown | 1964.2 KB | 5,784 | 32.41 | 135 | 3239.5 | 268.5 | 3 | 4 | 605.4 |
+| ai-markdown | 384.9 KB | 3,880 | 17.10 | 135 | 2244.8 | 229.7 | 1 | 3 | 470.5 |
+| stream-md | 81.4 KB | 3,069 | 8.45 | 135 | 1051.4 | 182.7 | 0 | 1 | 331.2 |
+| incremark | 2710.4 KB | 8,276 | 31.71 | 135 | 18395.6 | 464.4 | 7 | 9 | 619.1 |
+| react-plain | 71.3 KB | 134 | 2.88 | 135 | 928.3 | 525.0 | 0 | 1 | 103.5 |
+| react-eco | 71.3 KB | 134 | 2.93 | 9 | 182.0 | 94.0 | 0 | 1 | 112.6 |
+| vanilla-eco | 3.5 KB | 134 | 1.83 | 9 | 155.9 | 31.3 | 0 | 1 | 102.1 |
 
 ## CPU 1x (No Throttling)
 
 | Mode | Bundle (gzip) | Live DOM Elements | Heap (MB) | DOM Commits | Stream Task (ms) | Layout+Style (ms) | Dropped Frames (>25ms) | LoAF Count | Scroll Task (ms) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| react-markdown | 120.6 KB | 937 | 12.33 | 135 | 298.6 | 60.0 | 0 | 0 | 45.4 |
-| streamdown | 1959.9 KB | 5,742 | 29.85 | 135 | 634.6 | 75.9 | 1 | 2 | 110.2 |
-| ai-markdown | 384.9 KB | 3,880 | 18.89 | 135 | 435.1 | 59.8 | 0 | 1 | 90.5 |
-| stream-md | 81.4 KB | 3,069 | 8.43 | 135 | 223.8 | 59.1 | 0 | 0 | 67.8 |
-| incremark | 2710.1 KB | 8,276 | 32.37 | 135 | 3516.7 | 81.0 | 1 | 1 | 120.4 |
-| react-plain | 71.3 KB | 134 | 2.87 | 135 | 210.6 | 113.1 | 0 | 0 | 26.9 |
-| react-eco | 71.3 KB | 134 | 2.92 | 9 | 52.1 | 22.3 | 0 | 0 | 27.0 |
-| vanilla-eco | 3.5 KB | 134 | 1.82 | 9 | 51.1 | 8.3 | 0 | 0 | 26.8 |
+| react-markdown | 120.6 KB | 937 | 12.32 | 135 | 375.6 | 54.9 | 0 | 0 | 57.2 |
+| streamdown | 1964.2 KB | 5,784 | 34.39 | 135 | 852.4 | 82.9 | 1 | 2 | 150.9 |
+| ai-markdown | 384.9 KB | 3,880 | 18.89 | 135 | 579.3 | 61.1 | 0 | 1 | 119.8 |
+| stream-md | 81.4 KB | 3,069 | 8.45 | 135 | 287.2 | 58.3 | 0 | 0 | 91.5 |
+| incremark | 2710.4 KB | 8,276 | 32.35 | 135 | 4181.4 | 86.1 | 2 | 2 | 156.4 |
+| react-plain | 71.3 KB | 134 | 2.87 | 135 | 252.3 | 132.3 | 0 | 0 | 32.4 |
+| react-eco | 71.3 KB | 134 | 2.92 | 9 | 52.5 | 24.0 | 0 | 0 | 29.9 |
+| vanilla-eco | 3.5 KB | 134 | 1.82 | 9 | 49.0 | 8.4 | 0 | 0 | 27.9 |
 
 ## Notes on Fairness
 
